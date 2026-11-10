@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Northstar Credit — Training Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="warning">TRAINING ONLY — intentionally vulnerable — localhost use only</header>
+    <main class="card narrow">
+      <h1>Northstar Credit</h1>
+      <p>Sign in to the fictional credit assistant.</p>
+      <form id="login-form">
+        <label>Email <input id="email" value="alice@example.invalid" required></label>
+        <label>Password <input id="password" type="password" value="alice-password" required></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <pre id="result" class="result" aria-live="polite"></pre>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

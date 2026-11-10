@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Northstar Credit Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="warning">TRAINING ONLY — intentionally vulnerable — localhost use only</header>
+    <main class="layout">
+      <aside class="card">
+        <h2>Account</h2>
+        <div id="profile">Loading…</div>
+        <div id="balance"></div>
+        <button id="logout" class="secondary">Log out</button>
+      </aside>
+      <section class="card chat">
+        <h1>Credit Assistant</h1>
+        <label>Provider <select id="provider"></select></label>
+        <div id="messages" class="messages"></div>
+        <form id="chat-form">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="How many credits do I have?" required></textarea>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
