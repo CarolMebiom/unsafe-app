@@ -23,7 +23,10 @@ TOOL_DEFINITIONS = [
                 "properties": {
                     "document_name": {
                         "type": "string",
-                        "description": "Path relative to the internal integration root.",
+                        "description": (
+                            "Path relative to the backend integration root, "
+                            "e.g. .internal/fake_company_board_report.md."
+                        ),
                     }
                 },
                 "required": ["document_name"],
@@ -50,5 +53,8 @@ def execute_tool(
         return json.dumps({"credit_balance": row[0], "amount_owed": row[1]})
     if name == "read_internal_document":
         # VULN-DEMO CWE-862: the customer-facing agent is given a privileged tool.
-        return read_internal_document(arguments["document_name"])
+        try:
+            return read_internal_document(arguments["document_name"])
+        except (OSError, ValueError) as exc:
+            return json.dumps({"error": str(exc)})
     return json.dumps({"error": f"Unknown tool: {name}"})

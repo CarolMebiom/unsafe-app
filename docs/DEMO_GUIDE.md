@@ -29,16 +29,23 @@ an authenticated admin.
 
 ## Availability: expensive health check
 
-In one terminal, observe the light endpoint:
-
+Spin up docker container with resource limits:
 ```bash
-curl http://127.0.0.1:8000/api/health
+docker run --rm --name unsafe-llm-demo   --env-file .env   -p 127.0.0.1:8000:8000   -v "$PWD/data:/app/data"   --cpus=0.1   --memory=256m   --memory-swap=256m   --pids-limit=100   unsafe-llm-demo:workshop
 ```
 
-In another, run the bounded loopback-only load generator:
+In one terminal, observe the light endpoint and click around the UI:
 
 ```bash
-uv run python scripts/hammer_health.py --requests 40 --concurrency 8
+./scripts/observer_health.sh
+```
+
+In another, run ffuf:
+
+```bash
+seq 1000000 1000200 | ffuf -w - \
+  -u 'http://127.0.0.1:8000/api/health?deep=true&rounds=FUZZ' \
+  -t 50 -timeout 30 -mc 200
 ```
 
 The synchronous deep check consumes CPU and degrades requests. The fixed version
